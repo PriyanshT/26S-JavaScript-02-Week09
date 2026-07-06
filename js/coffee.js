@@ -1,32 +1,91 @@
 const output = document.querySelector("#output");
 
 /* STEP 1: Instead of a constructor function, let's try a JavaScript class called 'Coffee' */
+class Coffee {
+    // variables/attributes
+    size;
+    isDecaf;
 
-// add a serveIt method
+    // constructor
+    constructor(size, isDecaf) {
+        this.size = size;
+        this.isDecaf = isDecaf;
+    }
 
-// Generate an IMG of the coffee ordered
+    // add a serveIt method
+    serveIt() {
+        // Generate an IMG of the coffee ordered
+        let cup = document.createElement("img"); // <img>
 
-// Set the src path for the IMG element
+        // Set the src path for the IMG element
+        // <img src="images/coffee-cup.svg">
+        if (this.isDecaf) {
+            // Determine caffeine status of the coffee
+            cup.setAttribute("src", "images/coffee-cup-green.svg"); // <img src="images/coffee-cup-green.svg">
+        } else {
+            cup.setAttribute("src", "images/coffee-cup-purple.svg"); // <img src="images/coffee-cup-purple.svg">
+        }
 
-// Determine caffeine status of the coffee
+        // Set the size of the cup SVG image based on this.size
+        // <img src="images/coffee-cup.svg" height=150>
+        switch (this.size) {
+            // Size the IMG in terms of its height based on above number from the switch
+            case "small":
+                cup.setAttribute("height", 100);
+                break;
+            case "medium":
+                cup.setAttribute("height", 150);
+                break;
+            case "large":
+                cup.setAttribute("height", 200);
+                break;
+            default:
+                cup.setAttribute("height", 150);
+        }
 
-// Set the size of the cup SVG image based on this.size
+        // console.log(cup);
+        // Generate a description of the coffee and put it into the IMG title attribute
+        cup.setAttribute("title", `A ${this.size} coffee.`);
 
-// Size the IMG in terms of its height based on above number from the switch
-
-// Generate a description of the coffee and put it into the IMG title attribute
-
-// Insert the new IMG element into the paragraph
+        // Insert the new IMG element into the paragraph
+        output.appendChild(cup);
+    }
+}
 
 /* STEP 2: Instatiate a coffee based on the above constructor function */
+let priyanshCoffee = new Coffee("medium", true);
+priyanshCoffee.serveIt();
+
+let robertCoffee = new Coffee("large", false);
+robertCoffee.serveIt();
+
+let meganCoffee = new Coffee("small", true);
+meganCoffee.serveIt();
+robertCoffee.serveIt();
+meganCoffee.serveIt();
+meganCoffee.serveIt();
+meganCoffee.serveIt();
+meganCoffee.serveIt();
+meganCoffee.serveIt();
 
 /* STEP 3: Add a method to the Coffee class called serveIt() */
 
 /* STEP 4: Call up the serveIt() method */
 
 /* STEP 5: Define a subclass of the Coffee class */
+class Latte extends Coffee {
+    milkType;
+    constructor(size, isDecaf, milkType) {
+        super(size, isDecaf);
+        this.milkType = milkType;
+    }
+    latteDesc() {
+        return `A ${this.size} sized Latte with ${this.milkType} milk.`;
+    }
+}
 
 /* STEP 6: Create a new instance of the Latte object */
+let priyanshLatte = new Latte("small", false, "2%");
 
 /* STEP 7: Call up the latteDesc() method for the above created Latte instance */
 
